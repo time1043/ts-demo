@@ -1,6 +1,10 @@
 import { Movie } from '@/type'
 
-abstract class BaseMovieRepository {
+interface MovieRepository {
+  getMovie(id: number): Promise<Movie>
+}
+
+abstract class BaseMovieRepository implements MovieRepository {
   protected cache = new Map<number, Movie>()
 
   protected log(message: string) {
