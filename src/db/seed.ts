@@ -1,4 +1,4 @@
-import { reset, seed } from 'drizzle-seed'
+import { reset } from 'drizzle-seed'
 
 import { db } from './db'
 import { usersTable } from './schema'
@@ -6,15 +6,13 @@ import { usersTable } from './schema'
 async function main() {
   await reset(db, { usersTable })
 
-  await seed(db, { usersTable }, { count: 15, seed: 1043 }).refine((funcs) => ({
-    usersTable: {
-      columns: {
-        name: funcs.fullName(),
-        age: funcs.int({ minValue: 18, maxValue: 65 }),
-        email: funcs.email(),
-      },
-    },
-  }))
+  await db.insert(usersTable).values([
+    { id: '001', name: 'Alex', phones: '138xxx, 139xxx' },
+    { id: '002', name: 'David', phones: '150xxx, 151xxx, 152xxx' },
+    { id: '003', name: 'Emma', phones: '186xxx' },
+    { id: '004', name: 'John', phones: '177xxx, 188xxx' },
+    { id: '005', name: 'Sarah', phones: '133xxx, 134xxx' },
+  ])
 }
 
 main()
