@@ -1,29 +1,42 @@
-interface Animal {
-  name: string
-  eat(): void
+import { Movie } from '@/type'
+
+interface MovieRepository {
+  getMovies(): Promise<Movie[]>
+  getMovie(id: number): Promise<Movie>
 }
 
-class Dog implements Animal {
-  name = 'Dog'
+class TmdbMovieRepository implements MovieRepository {
+  async getMovies(): Promise<Movie[]> {
+    console.log('TmdbMovieRepository getMovies')
+    return []
+  }
 
-  eat() {
-    console.log('Dog is eating')
+  async getMovie(id: number): Promise<Movie> {
+    console.log('TmdbMovieRepository getMovie')
+    return { id, title: 'Inception', overview: 'A movie about dreams' }
   }
 }
 
-class Cat implements Animal {
-  name = 'Cat'
-
-  eat() {
-    console.log('Cat is eating')
+class MockMovieRepository implements MovieRepository {
+  async getMovies(): Promise<Movie[]> {
+    console.log('MockMovieRepository getMovies')
+    return []
   }
+
+  async getMovie(id: number): Promise<Movie> {
+    console.log('MockMovieRepository getMovie')
+    return { id, title: 'Mock Movie', overview: 'Mock overview' }
+  }
+}
+
+async function showMovies(repository: MovieRepository) {
+  const movies = await repository.getMovies()
+  console.log(movies)
 }
 
 export function interfaceExample() {
-  const dog: Animal = new Dog()
-  const cat: Animal = new Cat()
+  const repository = new TmdbMovieRepository()
+  // const repository = new MockMovieRepository()
 
-  dog.eat()
-  cat.eat()
-  console.log(dog.name, cat.name)
+  showMovies(repository)
 }

@@ -1,31 +1,47 @@
-abstract class Animal {
-  constructor(public name: string) {}
+import { Movie } from '@/type'
 
-  move() {
-    console.log(`${this.name} is moving`)
+abstract class BaseMovieRepository {
+  protected cache = new Map<number, Movie>()
+
+  protected log(message: string) {
+    console.log(`[BaseMovieRepository] ${message}`)
   }
 
-  abstract eat(): void
+  async getMovie(id: number): Promise<Movie> {
+    const cached = this.cache.get(id)
+    if (cached) {
+      this.log('Cache hit')
+      return cached
+    }
+
+    this.log('Cache miss')
+    const movie = await this.fetchMovie(id)
+    this.cache.set(id, movie)
+
+    return movie
+  }
+
+  protected abstract fetchMovie(id: number): Promise<Movie>
 }
 
-class Dog extends Animal {
-  eat() {
-    console.log(`${this.name} is eating`)
+class TmdbMovieRepository extends BaseMovieRepository {
+  async fetchMovie(id: number): Promise<Movie> {
+    console.log('TmdbMovieRepository fetchMovie')
+    return { id, title: 'Inception', overview: 'A movie about dreams' }
   }
 }
 
-class Cat extends Animal {
-  eat() {
-    console.log(`${this.name} is eating`)
+class MockMovieRepository extends BaseMovieRepository {
+  async fetchMovie(id: number): Promise<Movie> {
+    console.log('MockMovieRepository fetchMovie')
+
+    return { id, title: 'Mock Movie', overview: 'Mock overview' }
   }
 }
 
-export function abstractClassExample() {
-  const dog = new Dog('ddd')
-  const cat = new Cat('ccc')
+export async function abstractClassExample() {
+  const repository = new TmdbMovieRepository()
 
-  dog.move()
-  dog.eat()
-  cat.move()
-  cat.eat()
+  await repository.getMovie(1)
+  await repository.getMovie(1)
 }
