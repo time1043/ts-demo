@@ -9,17 +9,27 @@
   "main": "index.js",
   "types": "module",
   "scripts": {
+    "db:generate": "pnpm drizzle-kit generate",
+    "db:migrate": "pnpm drizzle-kit migrate",
+    "db:push": "pnpm drizzle-kit push",
+    "db:seed": "tsx src/db/seed.ts",
+    "db:studio": "pnpm drizzle-kit studio",
     "dev": "tsc --noEmit && tsx watch ./src/main.ts",
+    "env:gen": "sed 's/=.*/=/' .env > .env.example",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check"
   },
   "dependencies": {
-    "tsx": "^4.23.15"
+    "@libsql/client": "^0.18.0",
+    "dotenv": "^18.0.10",
+    "drizzle-orm": "1.0.0-rc.6"
   },
   "devDependencies": {
     "@tsconfig/node-lts": "^26.0.1",
     "@types/node": "^26.6.11",
+    "drizzle-kit": "1.0.0-rc.6",
     "oxfmt": "^0.82.0",
+    "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   },
   "devEngines": {
