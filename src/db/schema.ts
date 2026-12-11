@@ -1,5 +1,14 @@
 import { index, primaryKey, sqliteTable, text } from 'drizzle-orm/sqlite-core'
 
+/**
+cities_table          users_table              user_phones_table
+    id (PK)  ◄──────  city_id (FK)
+                      id (PK)      ◄─────────  user_id (FK)
+******************************************************************
+cities : users = 1 : n
+users : user_phones = 1 : n
+ */
+
 export const citiesTable = sqliteTable('cities_table', {
   id: text('id').primaryKey(),
   city: text('city').notNull(),
@@ -19,7 +28,7 @@ export const userPhonesTable = sqliteTable(
   {
     userId: text('user_id')
       .notNull()
-      .references(() => usersTable.id),
+      .references(() => usersTable.id, { onDelete: 'cascade' }),
     phone: text('phone').notNull(), // 138xxx; 139xxx
   },
   (table) => [

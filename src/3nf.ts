@@ -33,6 +33,5 @@ export async function exampleInsertCityWithoutUser() {
  */
 export async function exampleDeleteUser() {
   // Fuzhou and its postal code remain ✅
-  await db.delete(userPhonesTable).where(eq(userPhonesTable.userId, '004'))
   await db.delete(usersTable).where(eq(usersTable.id, '004'))
 }
