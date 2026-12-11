@@ -1,14 +1,20 @@
 import { index, primaryKey, sqliteTable, text } from 'drizzle-orm/sqlite-core'
 
-export const usersTable = sqliteTable(
-  'users_table',
+export const usersTable = sqliteTable('users_table', {
+  id: text('id').primaryKey(),
+  name: text('name').notNull(),
+})
+
+export const userPhonesTable = sqliteTable(
+  'user_phones_table',
   {
-    id: text('id').notNull(),
-    name: text('name').notNull(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => usersTable.id),
     phone: text('phone').notNull(), // 138xxx; 139xxx
   },
   (table) => [
-    primaryKey({ columns: [table.id, table.phone] }),
-    index('users_phone_idx').on(table.phone),
+    primaryKey({ columns: [table.userId, table.phone] }),
+    index('user_phones_phone_idx').on(table.phone),
   ],
 )

@@ -1,7 +1,7 @@
 import { and, eq } from 'drizzle-orm'
 
 import { db } from './db/db'
-import { usersTable } from './db/schema'
+import { userPhonesTable, usersTable } from './db/schema'
 
 // The same information is stored multiple times 🙅
 
@@ -14,32 +14,25 @@ import { usersTable } from './db/schema'
  */
 export async function exampleUpdateUserName() {
   // await db.update(usersTable).set({ name: 'Alexander' }).where(eq(usersTable.name, 'Alex')) // ❌
-  await db.update(usersTable).set({ name: 'Alexander' }).where(eq(usersTable.id, '001')) // 2 rows 🙅
-
-  // // Maybe update anomaly
-  // await db
-  //   .update(usersTable)
-  //   .set({ name: 'Alexander' })
-  //   .where(and(eq(usersTable.id, '001'), eq(usersTable.phone, '138xxx')))
+  await db.update(usersTable).set({ name: 'Alexander' }).where(eq(usersTable.id, '001')) // 1 row ✅
 }
 
 /**
  * add a new phone number to an existing user
  */
 export async function exampleInsertPhoneForExistUser() {
-  // must duplicate user's name when inserting a new phone 🙅
-  await db.insert(usersTable).values({ id: '002', name: 'David', phone: '153xxx' })
+  // ✅
+  await db.insert(userPhonesTable).values({ userId: '002', phone: '153xxx' })
 }
 
 /**
  * insert a new user without a phone number
  */
 export async function exampleInsertUserWithoutPhone() {
-  // phone cannot be null (pk) 🙅
+  // phone can be null ✅
   await db.insert(usersTable).values({
     id: '101',
     name: 'Tom',
-    phone: '', // empty string is allowed by SQLite, but is not a valid phone number 🙅
   })
 }
 
@@ -47,7 +40,8 @@ export async function exampleInsertUserWithoutPhone() {
  * delete Emma's only phone number
  */
 export async function exampleDeletePhone() {
-  // Emma has only one phone
-  // deleting her phone also deletes her name 🙅
-  await db.delete(usersTable).where(and(eq(usersTable.id, '003'), eq(usersTable.phone, '186xxx')))
+  // ✅
+  await db
+    .delete(userPhonesTable)
+    .where(and(eq(userPhonesTable.userId, '003'), eq(userPhonesTable.phone, '186xxx')))
 }
