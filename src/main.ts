@@ -1,9 +1,15 @@
-import { exampleDeleteUserPhone, exampleQueryUsersByPhone, exampleUpdateUserPhone } from './1nf'
+import {
+  exampleDeletePhone,
+  exampleInsertPhoneForExistUser,
+  exampleInsertUserWithoutPhone,
+  exampleUpdateUserName,
+} from './2nf'
 
 async function main() {
-  exampleQueryUsersByPhone()
-  exampleUpdateUserPhone()
-  exampleDeleteUserPhone()
+  exampleUpdateUserName()
+  exampleInsertPhoneForExistUser()
+  exampleInsertUserWithoutPhone()
+  exampleDeletePhone()
 }
 
 main()
