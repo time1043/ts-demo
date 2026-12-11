@@ -29,10 +29,8 @@ export const userPhonesTable = sqliteTable(
     userId: text('user_id')
       .notNull()
       .references(() => usersTable.id, { onDelete: 'cascade' }),
-    phone: text('phone').notNull(), // 138xxx; 139xxx
+    // one phone belongs to one user
+    phone: text('phone').notNull().unique(), // 138xxx; 139xxx
   },
-  (table) => [
-    primaryKey({ columns: [table.userId, table.phone] }),
-    index('user_phones_phone_idx').on(table.phone),
-  ],
+  (table) => [primaryKey({ columns: [table.userId, table.phone] })],
 )
