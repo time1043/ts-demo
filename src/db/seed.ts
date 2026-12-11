@@ -1,17 +1,34 @@
 import { reset } from 'drizzle-seed'
 
 import { db } from './db'
-import { usersTable } from './schema'
+import { userPhonesTable, usersTable } from './schema'
 
 async function main() {
-  await reset(db, { usersTable })
+  await reset(db, { usersTable, userPhonesTable })
 
   await db.insert(usersTable).values([
-    { id: '001', name: 'Alex', phones: '138xxx, 139xxx' },
-    { id: '002', name: 'David', phones: '150xxx, 151xxx, 152xxx' },
-    { id: '003', name: 'Emma', phones: '186xxx' },
-    { id: '004', name: 'John', phones: '177xxx, 188xxx' },
-    { id: '005', name: 'Sarah', phones: '133xxx, 134xxx' },
+    { id: '001', name: 'Alex' },
+    { id: '002', name: 'David' },
+    { id: '003', name: 'Emma' },
+    { id: '004', name: 'John' },
+    { id: '005', name: 'Sarah' },
+  ])
+
+  await db.insert(userPhonesTable).values([
+    { userId: '001', phone: '138xxx' },
+    { userId: '001', phone: '139xxx' },
+
+    { userId: '002', phone: '150xxx' },
+    { userId: '002', phone: '151xxx' },
+    { userId: '002', phone: '152xxx' },
+
+    { userId: '003', phone: '186xxx' },
+
+    { userId: '004', phone: '177xxx' },
+    { userId: '004', phone: '188xxx' },
+
+    { userId: '005', phone: '133xxx' },
+    { userId: '005', phone: '134xxx' },
   ])
 }
 
