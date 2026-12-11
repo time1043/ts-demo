@@ -7,11 +7,11 @@ async function main() {
   await reset(db, { usersTable, userPhonesTable })
 
   await db.insert(usersTable).values([
-    { id: '001', name: 'Alex' },
-    { id: '002', name: 'David' },
-    { id: '003', name: 'Emma' },
-    { id: '004', name: 'John' },
-    { id: '005', name: 'Sarah' },
+    { id: '001', name: 'Alex', city: 'Xiamen', postalCode: '361000' },
+    { id: '002', name: 'David', city: 'Xiamen', postalCode: '361000' },
+    { id: '003', name: 'Emma', city: 'Xiamen', postalCode: '361000' },
+    { id: '004', name: 'John', city: 'Fuzhou', postalCode: '350000' },
+    { id: '005', name: 'Sarah', city: 'Xiamen', postalCode: '361000' },
   ])
 
   await db.insert(userPhonesTable).values([
