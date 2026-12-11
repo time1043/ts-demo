@@ -1,0 +1,10 @@
+{
+  "extends": "@tsconfig/node-lts",
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    "module": "ESNext",
+    "moduleResolution": "Bundler"
+  }
+}
