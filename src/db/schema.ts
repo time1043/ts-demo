@@ -1,10 +1,17 @@
 import { index, primaryKey, sqliteTable, text } from 'drizzle-orm/sqlite-core'
 
+export const citiesTable = sqliteTable('cities_table', {
+  id: text('id').primaryKey(),
+  city: text('city').notNull(),
+  postalCode: text('postal_code').notNull(),
+})
+
 export const usersTable = sqliteTable('users_table', {
   id: text('id').primaryKey(),
   name: text('name').notNull(),
-  city: text('city').notNull(),
-  postalCode: text('postal_code').notNull(),
+  cityId: text('city_id')
+    .notNull()
+    .references(() => citiesTable.id),
 })
 
 export const userPhonesTable = sqliteTable(

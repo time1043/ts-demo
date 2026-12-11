@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm'
 
 import { db } from './db/db'
-import { usersTable } from './db/schema'
+import { citiesTable, userPhonesTable, usersTable } from './db/schema'
 
 // The same information is stored multiple times 🙅
 
@@ -13,19 +13,16 @@ import { usersTable } from './db/schema'
  * update the postal code of Xiamen
  */
 export async function exampleUpdateCityPostalCode() {
-  await db.update(usersTable).set({ postalCode: '361001' }).where(eq(usersTable.city, 'Xiamen')) // 4 rows 🙅
-
-  // // Maybe update anomaly: updating only one user causes inconsistent postal codes
-  // await db.update(usersTable).set({ postalCode: '361001' }).where(eq(usersTable.id, '001'))
+  await db.update(citiesTable).set({ postalCode: '361001' }).where(eq(citiesTable.city, 'Xiamen')) // 1 row ✅
 }
 
 /**
  * insert a city without any users
  */
 export async function exampleInsertCityWithoutUser() {
-  await db.insert(usersTable).values({
-    id: '006',
-    name: '', // invalid placeholder 🙅
+  // no placeholder user needed ✅
+  await db.insert(citiesTable).values({
+    id: 'c003',
     city: 'Quanzhou',
     postalCode: '362000',
   })
@@ -35,6 +32,7 @@ export async function exampleInsertCityWithoutUser() {
  * delete the only user in Fuzhou
  */
 export async function exampleDeleteUser() {
-  // deleting the last user also loses the city's postal code information 🙅
+  // Fuzhou and its postal code remain ✅
+  await db.delete(userPhonesTable).where(eq(userPhonesTable.userId, '004'))
   await db.delete(usersTable).where(eq(usersTable.id, '004'))
 }

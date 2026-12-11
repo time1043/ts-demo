@@ -1,17 +1,22 @@
 import { reset } from 'drizzle-seed'
 
 import { db } from './db'
-import { userPhonesTable, usersTable } from './schema'
+import { citiesTable, userPhonesTable, usersTable } from './schema'
 
 async function main() {
-  await reset(db, { usersTable, userPhonesTable })
+  await reset(db, { citiesTable, usersTable, userPhonesTable })
+
+  await db.insert(citiesTable).values([
+    { id: 'c001', city: 'Xiamen', postalCode: '361000' },
+    { id: 'c002', city: 'Fuzhou', postalCode: '350000' },
+  ])
 
   await db.insert(usersTable).values([
-    { id: '001', name: 'Alex', city: 'Xiamen', postalCode: '361000' },
-    { id: '002', name: 'David', city: 'Xiamen', postalCode: '361000' },
-    { id: '003', name: 'Emma', city: 'Xiamen', postalCode: '361000' },
-    { id: '004', name: 'John', city: 'Fuzhou', postalCode: '350000' },
-    { id: '005', name: 'Sarah', city: 'Xiamen', postalCode: '361000' },
+    { id: '001', name: 'Alex', cityId: 'c001' },
+    { id: '002', name: 'David', cityId: 'c001' },
+    { id: '003', name: 'Emma', cityId: 'c001' },
+    { id: '004', name: 'John', cityId: 'c002' },
+    { id: '005', name: 'Sarah', cityId: 'c001' },
   ])
 
   await db.insert(userPhonesTable).values([
