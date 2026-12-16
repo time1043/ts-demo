@@ -1,0 +1,35 @@
+{
+  "name": "dev-template",
+  "version": "0.0.0",
+  "description": "",
+  "keywords": [],
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "types": "module",
+  "scripts": {
+    "dev": "tsc --noEmit && tsx watch ./src/main.ts",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "test": "vitest"
+  },
+  "dependencies": {
+    "tsx": "^4.23.15",
+    "vitest": "^5.1.2"
+  },
+  "devDependencies": {
+    "@tsconfig/node-lts": "^26.0.1",
+    "@types/node": "^26.6.11",
+    "oxfmt": "^0.82.0",
+    "typescript": "^7.0.2"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.29.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.29.0"
+}
